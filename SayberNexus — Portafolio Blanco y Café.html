@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SayberNexus — Web, Optimizaciones Gamer & Tecnología</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        espresso: '#2A1D17',
+                        mocha: '#6F4E37',
+                        roast: '#5C3D2E',
+                        cream: '#FAF8F5',
+                        latte: '#EFE9E2',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #2A1D17;
+        }
+
+        /* Patrón sutil de cuadrícula en tonos café claro */
+        .coffee-grid {
+            background-size: 42px 42px;
+            background-image:
+                linear-gradient(to right, rgba(111, 78, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(111, 78, 55, 0.05) 1px, transparent 1px);
+        }
+
+        /* Botón principal color café */
+        .btn-coffee {
+            background-color: #6F4E37;
+            color: #FFFFFF;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-coffee:hover {
+            background-color: #5C3D2E;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px -8px rgba(92, 61, 46, 0.45);
+        }
+
+        /* Botón secundario café suave */
+        .btn-coffee-outline {
+            background-color: #FAF8F5;
+            color: #5C3D2E;
+            border: 1px solid #D6C7B8;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-coffee-outline:hover {
+            background-color: #EFE9E2;
+            border-color: #6F4E37;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased bg-white text-[#2A1D17] selection:bg-[#6F4E37] selection:text-white overflow-x-hidden">
+
+    <!-- Barra de Navegación -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-white/90 backdrop-blur-md border-b border-[#E8E0D7]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- Logo SayberNexus -->
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <svg class="w-8 h-8 text-[#6F4E37] group-hover:scale-105 transition-transform" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M20 3L35 11.5V28.5L20 37L5 28.5V11.5L20 3Z" stroke="#6F4E37" stroke-width="2.5" stroke-linejoin="round"/>
+                    <path d="M13 15L20 11L27 15V21L20 25L13 21" stroke="#5C3D2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M13 25L20 29L27 25" stroke="#9C7A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-[#2A1D17]">
+                    Sayber<span class="text-[#6F4E37]">Nexus</span>
+                </span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A4A42]">
+                <a href="#inicio" class="hover:text-[#6F4E37] transition-colors">Inicio</a>
+                <a href="#paquetes" class="hover:text-[#6F4E37] transition-colors">Paquetes Web</a>
+                <a href="#demos" class="hover:text-[#6F4E37] transition-colors">Demos</a>
+                <a href="#optimizaciones" class="hover:text-[#6F4E37] transition-colors">Optimizaciones</a>
+                <a href="#contacto" class="hover:text-[#6F4E37] transition-colors">Contacto</a>
+            </nav>
+
+            <!-- CTA Discord -->
+            <button type="button" onclick="openDiscordConfirm('Ir al servidor oficial de Discord')" class="btn-coffee font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2 cursor-pointer">
+                <span>Discord</span>
+                <span aria-hidden="true">↗</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1) Hero -->
+        <section id="inicio" class="coffee-grid pt-32 pb-20 sm:pt-40 sm:pb-24 px-4 sm:px-6 border-b border-[#EFE9E2]">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FAF8F5] border border-[#DFD4C8] text-[#5C3D2E] text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-[#6F4E37]"></span>
+                    Estudio Digital • Web & Rendimiento Gamer
+                </div>
+
+                <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl text-[#2A1D17] tracking-tight leading-tight mb-6">
+                    Páginas web, microwebs y <span class="text-[#6F4E37]">optimizaciones</span> que sí se notan.
+                </h1>
+
+                <p class="text-[#5A4A42] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-9">
+                    En <strong class="text-[#2A1D17]">SayberNexus</strong> creamos tarjetas digitales, landing pages para negocios locales y hubs para clanes, además de afinar PCs de escritorio y teléfonos Android para gaming. Atención directa y privada por Discord.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <button type="button" onclick="openDiscordConfirm('Continuar a Discord para cotizar')" class="w-full sm:w-auto btn-coffee font-semibold px-7 py-3.5 rounded-xl text-sm sm:text-base cursor-pointer">
+                        Continuar por Discord
+                    </button>
+                    <a href="#paquetes" class="w-full sm:w-auto btn-coffee-outline font-semibold px-7 py-3.5 rounded-xl text-sm sm:text-base text-center">
+                        Ver paquetes web
+                    </a>
+                </div>
+
+                <div class="mt-12 grid grid-cols-3 gap-4 max-w-xl mx-auto pt-8 border-t border-[#E8E0D7]">
+                    <div>
+                        <p class="font-display font-bold text-xl sm:text-2xl text-[#6F4E37]">Mobile-First</p>
+                        <p class="text-xs sm:text-sm text-[#6E5D54]">Rápido en celular</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-xl sm:text-2xl text-[#2A1D17]">USD / HNL</p>
+                        <p class="text-xs sm:text-sm text-[#6E5D54]">Precios claros</p>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-xl sm:text-2xl text-[#6F4E37]">100% Discord</p>
+                        <p class="text-xs sm:text-sm text-[#6E5D54]">Sin exponer número</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2) Paquetes Web / Microwebs -->
+        <section id="paquetes" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#6F4E37] font-semibold text-xs uppercase tracking-widest">Paquetes Web</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#2A1D17] mt-2 mb-3">
+                        Elige el formato ideal para empezar
+                    </h2>
+                    <p class="text-[#5A4A42] text-sm sm:text-base">
+                        Desde una tarjeta rápida para vender hoy hasta un hub completo para tu clan o marca.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                    <!-- Link in bio / Tarjeta digital -->
+                    <article class="bg-[#FAF8F5] border border-[#E5DCD2] rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#6F4E37]">Inicio rápido</span>
+                            <h3 class="font-display font-bold text-xl text-[#2A1D17] mt-1 mb-2">Link in bio / Tarjeta digital</h3>
+                            <p class="text-[#5A4A42] text-sm leading-relaxed mb-6">
+                                Página limpia con tus redes, presentación corta y acceso directo a tu Discord para creadores o emprendedores.
+                            </p>
+                            <div class="flex items-baseline justify-between pb-5 mb-6 border-b border-[#E5DCD2]">
+                                <div>
+                                    <span class="font-display font-bold text-4xl text-[#2A1D17]">$4</span>
+                                    <span class="text-sm text-[#6E5D54] font-medium">USD</span>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#EFE9E2] text-[#5C3D2E]">
+                                    L 100
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-[#4A3B34] mb-8">
+                                <li>✓ Diseño adaptable a celular y PC</li>
+                                <li>✓ Botones directos a redes y Discord</li>
+                                <li>✓ Entrega rápida</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openDiscordConfirm('Solicitar: Link in bio / Tarjeta digital ($4 / L 100)')" class="w-full btn-coffee font-semibold py-3 rounded-xl text-sm cursor-pointer">
+                            Continuar con este paquete
+                        </button>
+                    </article>
+
+                    <!-- Microweb de negocio (Más popular) -->
+                    <article class="bg-[#FAF8F5] border-2 border-[#6F4E37] rounded-2xl p-7 flex flex-col justify-between relative shadow-md md:-translate-y-2">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2">
+                            <span class="bg-[#6F4E37] text-white text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                                Más popular
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#6F4E37]">Recomendado</span>
+                            <h3 class="font-display font-bold text-xl text-[#2A1D17] mt-1 mb-2">Microweb de negocio</h3>
+                            <p class="text-[#5A4A42] text-sm leading-relaxed mb-6">
+                                Landing page enfocada en convertir visitas en clientes: servicios, precios, horarios, preguntas y CTA a Discord.
+                            </p>
+                            <div class="flex items-baseline justify-between pb-5 mb-6 border-b border-[#DFD4C8]">
+                                <div>
+                                    <span class="font-display font-bold text-4xl text-[#2A1D17]">$10</span>
+                                    <span class="text-sm text-[#6E5D54] font-medium">USD</span>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#6F4E37]/15 text-[#5C3D2E]">
+                                    L 250
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-[#3B2E28] mb-8">
+                                <li>✓ Secciones de servicios, catálogo y FAQs</li>
+                                <li>✓ Optimización visual para datos móviles</li>
+                                <li>✓ Ajuste inicial incluido tras entrega</li>
+                                <li>✓ Lista para publicar gratis</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openDiscordConfirm('Solicitar: Microweb de negocio ($10 / L 250)')" class="w-full btn-coffee font-semibold py-3 rounded-xl text-sm cursor-pointer">
+                            Aceptar y pedir en Discord
+                        </button>
+                    </article>
+
+                    <!-- Web completa / Clan hub -->
+                    <article class="bg-[#FAF8F5] border border-[#E5DCD2] rounded-2xl p-7 flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-semibold uppercase tracking-wider text-[#6F4E37]">Escalable</span>
+                            <h3 class="font-display font-bold text-xl text-[#2A1D17] mt-1 mb-2">Web completa / Clan hub</h3>
+                            <p class="text-[#5A4A42] text-sm leading-relaxed mb-6">
+                                Portal multipropósito con roster, requisitos de tryouts, galería de demos, tabla de precios y secciones a medida.
+                            </p>
+                            <div class="flex items-baseline justify-between pb-5 mb-6 border-b border-[#E5DCD2]">
+                                <div>
+                                    <span class="font-display font-bold text-4xl text-[#2A1D17]">$25</span>
+                                    <span class="text-sm text-[#6E5D54] font-medium">USD</span>
+                                </div>
+                                <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#EFE9E2] text-[#5C3D2E]">
+                                    L 650
+                                </span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-[#4A3B34] mb-8">
+                                <li>✓ Estructura modular y modales interactivos</li>
+                                <li>✓ Ideal para clanes, estudios o marcas</li>
+                                <li>✓ Soporte de publicación en hosting gratuito</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openDiscordConfirm('Solicitar: Web completa / Clan hub ($25 / L 650)')" class="w-full btn-coffee font-semibold py-3 rounded-xl text-sm cursor-pointer">
+                            Continuar con este paquete
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3) Demos Interactivas -->
+        <section id="demos" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#FAF8F5] border-y border-[#EFE9E2]">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <span class="text-[#6F4E37] font-semibold text-xs uppercase tracking-widest">Demos Interactivas</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#2A1D17] mt-2">
+                            Muestras listas para adaptar
+                        </h2>
+                    </div>
+                    <p class="text-[#5A4A42] text-sm max-w-md">
+                        Abre cualquiera de las vistas previas para revisar estructura, secciones incluidas y enfoque comercial.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Demo 1: Barbería / Negocio local -->
+                    <article class="bg-white border border-[#E5DCD2] rounded-2xl overflow-hidden flex flex-col">
+                        <div class="h-44 bg-[#EFE9E2] p-5 border-b border-[#E5DCD2] flex flex-col justify-between">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-white text-[#5C3D2E] border border-[#DFD4C8]">
+                                Negocio Local
+                            </span>
+                            <div>
+                                <p class="font-display font-bold text-lg text-[#2A1D17]">Barbería / Negocio local</p>
+                                <p class="text-xs text-[#5A4A42]">Catálogo de servicios, horarios y ubicación</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <p class="text-sm text-[#5A4A42] mb-5">
+                                Ideal para barberías, talleres, tiendas o comedores que quieren mostrar precios claros en el celular.
+                            </p>
+                            <button type="button" onclick="openDemoModal('barberia')" class="w-full btn-coffee font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
+                                Ver demo
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Demo 2: Clan Blood Strike -->
+                    <article class="bg-white border border-[#E5DCD2] rounded-2xl overflow-hidden flex flex-col">
+                        <div class="h-44 bg-[#2A1D17] p-5 border-b border-[#E5DCD2] flex flex-col justify-between text-white">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-[#6F4E37] text-white">
+                                Gaming Hub
+                            </span>
+                            <div>
+                                <p class="font-display font-bold text-lg">Clan Blood Strike</p>
+                                <p class="text-xs text-[#E5DCD2]">Roster competitivo, reglas y tryouts</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <p class="text-sm text-[#5A4A42] mb-5">
+                                Centraliza integrantes, roles, horarios de práctica y el enlace directo a tu servidor de Discord.
+                            </p>
+                            <button type="button" onclick="openDemoModal('clan')" class="w-full btn-coffee font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
+                                Ver demo
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Demo 3: Creador / Portafolio -->
+                    <article class="bg-white border border-[#E5DCD2] rounded-2xl overflow-hidden flex flex-col">
+                        <div class="h-44 bg-[#F4EFE9] p-5 border-b border-[#E5DCD2] flex flex-col justify-between">
+                            <span class="self-start text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-white text-[#6F4E37] border border-[#DFD4C8]">
+                                Marca Personal
+                            </span>
+                            <div>
+                                <p class="font-display font-bold text-lg text-[#2A1D17]">Creador / Portafolio</p>
+                                <p class="text-xs text-[#5A4A42]">Clips, proyectos, tarifas y enlaces</p>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <p class="text-sm text-[#5A4A42] mb-5">
+                                Perfecto para editores, diseñadores o streamers que necesitan un enlace profesional en su bio.
+                            </p>
+                            <button type="button" onclick="openDemoModal('creador')" class="w-full btn-coffee font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
+                                Ver demo
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4) Sección Optimizaciones -->
+        <section id="optimizaciones" class="py-20 sm:py-24 px-4 sm:px-6 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14">
+                    <span class="text-[#6F4E37] font-semibold text-xs uppercase tracking-widest">Optimizaciones</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#2A1D17] mt-2 mb-3">
+                        Rendimiento real para PC y móviles
+                    </h2>
+                    <p class="text-[#5A4A42] text-sm sm:text-base">
+                        Servicios técnicos enfocados en estabilidad, respuesta rápida y cero basura innecesaria.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- PC de escritorio para juegos -->
+                    <article class="bg-[#FAF8F5] border border-[#E5DCD2] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DFD4C8] text-[#5C3D2E] text-xs font-bold mb-4">
+                                Escritorio Gamer
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-[#2A1D17] mb-3">
+                                Optimizaciones para computadoras de escritorio para juegos
+                            </h3>
+                            <p class="text-[#5A4A42] text-sm leading-relaxed mb-6">
+                                Sesiones remotas guiadas por AnyDesk para reducir latencia y mantener cuadros estables en partidas competitivas.
+                            </p>
+                            <ul class="space-y-3 text-sm text-[#3B2E28] mb-8">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#6F4E37] font-bold">•</span>
+                                    <span><strong>Ajuste de Windows 11:</strong> servicios en segundo plano, energía y limpieza segura.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#6F4E37] font-bold">•</span>
+                                    <span><strong>Menor input delay:</strong> configuración de periféricos, cola de fotogramas y latencia.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#6F4E37] font-bold">•</span>
+                                    <span><strong>GPU y drivers vía AnyDesk:</strong> perfiles gráficos limpios y FPS más estables.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openDiscordConfirm('Agendar optimización de PC gamer vía AnyDesk')" class="w-full btn-coffee font-semibold py-3 rounded-xl text-sm cursor-pointer">
+                            Continuar para optimizar PC
+                        </button>
+                    </article>
+
+                    <!-- Teléfonos -->
+                    <article class="bg-[#FAF8F5] border border-[#E5DCD2] rounded-2xl p-7 sm:p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#DFD4C8] text-[#5C3D2E] text-xs font-bold mb-4">
+                                Android Seleccionados
+                            </div>
+                            <h3 class="font-display font-bold text-2xl text-[#2A1D17] mb-3">
+                                Optimizaciones para ciertos teléfonos
+                            </h3>
+                            <p class="text-[#5A4A42] text-sm leading-relaxed mb-6">
+                                Mejoras enfocadas en modelos Android compatibles para liberar memoria, evitar estrangulamiento y ganar fluidez.
+                            </p>
+                            <ul class="space-y-3 text-sm text-[#3B2E28] mb-8">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#6F4E37] font-bold">•</span>
+                                    <span><strong>Debloat / ADB seguro:</strong> desactivación selectiva de bloatware según compatibilidad.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#6F4E37] font-bold">•</span>
+                                    <span><strong>Limpieza de RAM y almacenamiento:</strong> caché residual, cachés de apps y procesos pesados.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#6F4E37] font-bold">•</span>
+                                    <span><strong>Fluidez competitiva:</strong> ajustes térmicos y de pantalla para sesiones de juego.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="openDiscordConfirm('Consultar compatibilidad para optimizar teléfono Android')" class="w-full btn-coffee font-semibold py-3 rounded-xl text-sm cursor-pointer">
+                            Continuar para optimizar teléfono
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5) Tarjeta de Contacto Discord -->
+        <section id="contacto" class="py-20 sm:py-24 px-4 sm:px-6 bg-[#FAF8F5] border-t border-[#EFE9E2]">
+            <div class="max-w-3xl mx-auto bg-white border border-[#DFD4C8] rounded-3xl p-8 sm:p-12 text-center shadow-sm">
+                <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#6F4E37] bg-[#FAF8F5] border border-[#E5DCD2] px-3.5 py-1 rounded-full mb-4">
+                    Canal Oficial Privado
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-[#2A1D17] mb-3">
+                    Hablemos por Discord
+                </h2>
+                <p class="text-[#5A4A42] text-sm sm:text-base max-w-xl mx-auto mb-7">
+                    No compartimos números de teléfono ni WhatsApp. Cotizaciones, demos y soporte se coordinan directamente en nuestro servidor.
+                </p>
+
+                <div class="bg-[#FAF8F5] border border-[#E5DCD2] rounded-2xl px-4 py-3.5 max-w-md mx-auto mb-6 font-mono text-sm text-[#2A1D17] break-all">
+                    https://discord.gg/qT9MVZt3
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <button type="button" onclick="copyDiscordInvite()" class="w-full sm:w-auto btn-coffee-outline font-semibold px-6 py-3.5 rounded-xl text-sm cursor-pointer">
+                        Copiar enlace de Discord
+                    </button>
+                    <button type="button" onclick="openDiscordConfirm('Abrir invitación oficial de SayberNexus en Discord')" class="w-full sm:w-auto btn-coffee font-semibold px-7 py-3.5 rounded-xl text-sm cursor-pointer">
+                        Aceptar y abrir Discord ↗
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#E8E0D7] py-8 px-4 sm:px-6 bg-white text-sm text-[#6E5D54]">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 SayberNexus — Web, Microwebs & Optimizaciones.</p>
+            <a href="https://discord.gg/qT9MVZt3" target="_blank" rel="noopener noreferrer" class="text-[#6F4E37] font-semibold hover:underline">
+                discord.gg/qT9MVZt3
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modal de Vista Previa de Demos -->
+    <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2A1D17]/60 backdrop-blur-xs">
+        <div class="bg-white border border-[#DFD4C8] rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-xl relative">
+            <button type="button" onclick="closeDemoModal()" class="absolute top-4 right-4 text-[#6E5D54] hover:text-[#2A1D17] text-2xl leading-none p-1 cursor-pointer" aria-label="Cerrar demo">
+                &times;
+            </button>
+            <span id="demoTag" class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DCD2] text-[#6F4E37] mb-3"></span>
+            <h3 id="demoTitle" class="font-display font-bold text-2xl text-[#2A1D17] mb-2"></h3>
+            <p id="demoDesc" class="text-sm text-[#5A4A42] leading-relaxed mb-4"></p>
+            <ul id="demoItems" class="space-y-2 text-sm text-[#3B2E28] bg-[#FAF8F5] border border-[#EFE9E2] rounded-xl p-4 mb-6"></ul>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" id="demoDiscordBtn" class="flex-1 btn-coffee font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
+                    Continuar en Discord
+                </button>
+                <button type="button" onclick="closeDemoModal()" class="btn-coffee-outline font-semibold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación (Aceptar / Continuar) hacia Discord -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#2A1D17]/60 backdrop-blur-xs">
+        <div class="bg-white border border-[#DFD4C8] rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-xl">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DCD2] text-[#6F4E37] mb-3">
+                Confirmación de salida
+            </span>
+            <h3 class="font-display font-bold text-xl text-[#2A1D17] mb-2">Continuar a Discord</h3>
+            <p id="confirmContext" class="text-sm text-[#5A4A42] mb-4"></p>
+            <div class="bg-[#FAF8F5] border border-[#E5DCD2] rounded-xl px-3.5 py-2.5 font-mono text-xs text-[#2A1D17] mb-6 break-all">
+                https://discord.gg/qT9MVZt3
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button type="button" onclick="acceptAndGoDiscord()" class="flex-1 btn-coffee font-semibold py-2.5 rounded-xl text-sm cursor-pointer">
+                    Aceptar y continuar
+                </button>
+                <button type="button" onclick="closeConfirmModal()" class="btn-coffee-outline font-semibold px-5 py-2.5 rounded-xl text-sm cursor-pointer">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#2A1D17] text-white text-sm font-medium shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-2">
+        <span class="text-[#E6CCB2] font-bold">✓</span>
+        <span id="toastMessage">Enlace copiado</span>
+    </div>
+
+    <script>
+        const DISCORD_INVITE = "https://discord.gg/qT9MVZt3";
+        let pendingContext = "Contacto general SayberNexus";
+        let toastTimeout = null;
+
+        const DEMOS = {
+            barberia: {
+                tag: "Demo • Negocio Local",
+                title: "Barbería / Negocio local",
+                desc: "Estructura pensada para negocios en Gracias y comunidades locales que quieren mostrar servicios y precios sin depender de PDFs.",
+                items: [
+                    "✓ Encabezado con horario y zona de atención",
+                    "✓ Tabla de cortes, combos o productos con precios",
+                    "✓ Botón directo para apartar turno en Discord"
+                ]
+            },
+            clan: {
+                tag: "Demo • Gaming Hub",
+                title: "Clan Blood Strike",
+                desc: "Página para clanes competitivos que buscan reclutar jugadores serios y presentar su alineación.",
+                items: [
+                    "✓ Tarjetas de roster por rol (IGL, Fragger, Support)",
+                    "✓ Requisitos de tryouts y ping estable",
+                    "✓ Acceso directo al servidor de Discord"
+                ]
+            },
+            creador: {
+                tag: "Demo • Creador / Portafolio",
+                title: "Creador / Portafolio",
+                desc: "Portafolio compacto para mostrar clips de CapCut, trabajos web y tarifas en un solo enlace.",
+                items: [
+                    "✓ Vista de proyectos destacados y antes/después",
+                    "✓ Paquetes transparentes en USD y HNL",
+                    "✓ Copiado rápido de contacto y CTA principal"
+                ]
+            }
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toastMessage");
+            toastMsg.textContent = msg;
+            toast.classList.remove("opacity-0", "pointer-events-none", "translate-y-2");
+            toast.classList.add("opacity-100", "translate-y-0");
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove("opacity-100", "translate-y-0");
+                toast.classList.add("opacity-0", "pointer-events-none", "translate-y-2");
+            }, 2800);
+        }
+
+        function copyDiscordInvite() {
+            const textarea = document.createElement("textarea");
+            textarea.value = DISCORD_INVITE;
+            textarea.style.position = "fixed";
+            textarea.style.left = "-9999px";
+            document.body.appendChild(textarea);
+            textarea.focus();
+            textarea.select();
+
+            try {
+                document.execCommand("copy");
+                showToast("Enlace de Discord copiado al portapapeles");
+            } catch (err) {
+                showToast("Copia manualmente: " + DISCORD_INVITE);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function openDemoModal(key) {
+            const demo = DEMOS[key];
+            if (!demo) return;
+
+            document.getElementById("demoTag").textContent = demo.tag;
+            document.getElementById("demoTitle").textContent = demo.title;
+            document.getElementById("demoDesc").textContent = demo.desc;
+
+            const ul = document.getElementById("demoItems");
+            ul.innerHTML = "";
+            demo.items.forEach((line) => {
+                const li = document.createElement("li");
+                li.textContent = line;
+                ul.appendChild(li);
+            });
+
+            const btn = document.getElementById("demoDiscordBtn");
+            btn.onclick = () => {
+                closeDemoModal();
+                openDiscordConfirm("Solicitar plantilla similar a: " + demo.title);
+            };
+
+            const modal = document.getElementById("demoModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeDemoModal() {
+            const modal = document.getElementById("demoModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function openDiscordConfirm(contextText) {
+            pendingContext = contextText;
+            document.getElementById("confirmContext").textContent = contextText;
+            const modal = document.getElementById("confirmModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById("confirmModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function acceptAndGoDiscord() {
+            closeConfirmModal();
+            showToast("Abriendo Discord para: " + pendingContext);
+            window.open(DISCORD_INVITE, "_blank", "noopener,noreferrer");
+        }
+
+        document.getElementById("demoModal").addEventListener("click", function (e) {
+            if (e.target === this) closeDemoModal();
+        });
+
+        document.getElementById("confirmModal").addEventListener("click", function (e) {
+            if (e.target === this) closeConfirmModal();
+        });
+    </script>
+</body>
+</html>
